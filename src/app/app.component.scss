@@ -1,0 +1,71 @@
+.bakiye-karti {
+    background: linear-gradient(135deg, #1f1f1f, #3a3a3a);
+    border-left: 5px solid #ff4961;
+    border-radius: 10px;
+    margin: 15px;
+
+    ion-card-subtitle {
+        color: #a0a0a0;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    ion-card-title {
+        color: #ffffff;
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-top: 5px;
+    }
+}
+
+.liste-basligi {
+    padding-left: 20px;
+
+    h4 {
+        color: #a0a0a0;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+}
+
+.koyu-liste {
+    background: transparent;
+
+    .tutar-metni {
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .tarih-metni {
+        font-size: 0.8rem;
+        color: #888;
+    }
+}
+
+.kategori-noktasi {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.bg-success {
+    background-color: #2dd36f;
+}
+
+.bg-secondary {
+    background-color: #3dc2ff;
+}
+
+.bg-warning {
+    background-color: #ffc409;
+}
+
+.bg-tertiary {
+    background-color: #5260ff;
+}
+
+.bg-light {
+    background-color: #f4f5f8;
+}

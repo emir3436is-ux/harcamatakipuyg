@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Yardımcı Asistan Meltem </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content color="dark">
+
+ 
+  <ion-card class="bakiye-karti">
+    <ion-card-header>
+      <ion-card-subtitle>Toplam Çıkış</ion-card-subtitle>
+      <ion-card-title>{{ genelToplamGider }} TL</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
+ 
+  <ion-card color="light">
+    <ion-list lines="full">
+      <ion-item color="light">
+        <ion-input label="İşlem Açıklaması :" type="text" [(ngModel)]="formBaslik"
+          placeholder="Neye harcadın?"></ion-input>
+      </ion-item>
+
+      <ion-item color="light">
+        <ion-input label="Tutar (TL) :" type="number" [(ngModel)]="formDeger" placeholder="0.00"></ion-input>
+      </ion-item>
+
+      <ion-item color="light">
+        <ion-select label="Kategori Seç :" [(ngModel)]="formGrup">
+          <ion-select-option value="Gıda">Gıda </ion-select-option>
+          <ion-select-option value="Yolculuk">Yolculuk </ion-select-option>
+          <ion-select-option value="Abonelik/Fatura">Abonelik </ion-select-option>
+
+          <ion-select-option value="Diğer">Diğer</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="full" color="primary" (click)="yeniKayitOlustur()" class="ion-margin-bottom">
+      İşlemi Kaydet
+    </ion-button>
+  </ion-card>
+
+  
+  <div class="liste-basligi">
+    <h4>İşlem Geçmişi</h4>
+  </div>
+
+  <ion-list class="koyu-liste">
+    <ion-item color="dark" *ngIf="islemListesi.length === 0">
+      <ion-label class="ion-text-center">Gösterilecek kayıt bulunamadı.</ion-label>
+    </ion-item>
+
+    <ion-item-sliding *ngFor="let kayit of islemListesi">
+      <ion-item color="dark" lines="inset">
+
+        <ion-badge slot="start" [color]="renkBelirle(kayit.grup)">{{ kayit.grup }}</ion-badge>
+        <ion-label>
+          <h3>{{ kayit.baslik | uppercase }}</h3>
+          <p class="tarih-metni">{{ kayit.islemZamani | date:'dd MMM yyyy - HH:mm' }}</p>
+        </ion-label>
+
+        <ion-note slot="end" color="danger" class="tutar-metni">-{{ kayit.deger }} ₺</ion-note>
+
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="kaydiSilmeOnayi(kayit)">
+          SİL
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+</ion-content>
